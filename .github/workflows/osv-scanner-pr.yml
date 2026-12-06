@@ -1,0 +1,23 @@
+name: OSV-Scanner PR
+
+on:
+  pull_request:
+  merge_group:
+
+jobs:
+  scan:
+    if: github.repository_owner == 'luther-io'
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
+    with:
+      upload-sarif: false
+      fail-on-vuln: true
+      scan-args: |
+        --recursive
+        --allow-no-lockfiles
+        --offline
+        --download-offline-databases
+        ./
